@@ -1,4 +1,4 @@
-// Mod libraries (hle_mod.c, dm_mod.h) against the CTGP and DRAGON BALL FighterZ mod libraries built for this machine (DM_MOD_LIBS=<their paths>, the Makefile
+// Mod libraries (hle_mod.c, dm_mod.h) against the CTGP, DRAGON BALL FighterZ and Pokémon Legends: Z-A mod libraries built for this machine (DM_MOD_LIBS=<their paths>, the Makefile
 // builds them from dm/mods): a run whose modules name none of their gates (any other game) opens nothing and every hook gives the host's own answer; a run that
 // names a gate no library lists opens nothing either; a run that names a library's gates opens that one only, once, its gates registered by name and number (a
 // gate a part of the host serves stays the host's) and its hooks then answer. The table's layout: the fields of the first ABI 1 libraries keep their offsets, the
@@ -12,7 +12,7 @@
 #include <string.h>
 #include <unistd.h>
 
-enum { OBS_UE_REGION = 26, OBS_SEAD_RATE = 27, OBS_MAX = 38 };   // dm.h's (which brings the platform's headers)
+enum { OBS_UE_REGION = 26, OBS_SEAD_RATE = 27, OBS_MAX = 40 };   // dm.h's (which brings the platform's headers)
 int gate_obs_max(void) { return OBS_MAX; }
 uint8_t *dm_module_base(const char *name, uint64_t *size) { (void)name; if (size) *size = 0; return NULL; }
 static int present[OBS_MAX]; static void (*attached[OBS_MAX])(uint64_t *, int);
@@ -69,8 +69,8 @@ static const char *lib_named(const char *libs, const char *name, char *out, size
 int main(void) {
     const char *libs = getenv("DM_MOD_LIBS");
     assert(libs && *libs);
-    char lib_ctgp[512], lib_dbfz[512]; const char *lib = lib_named(libs, "ctgp", lib_ctgp, sizeof lib_ctgp), *dbfz = lib_named(libs, "dbfz", lib_dbfz, sizeof lib_dbfz);
-    assert(lib && dbfz);
+    char lib_ctgp[512], lib_dbfz[512], lib_plza[512]; const char *lib = lib_named(libs, "ctgp", lib_ctgp, sizeof lib_ctgp), *dbfz = lib_named(libs, "dbfz", lib_dbfz, sizeof lib_dbfz), *plza = lib_named(libs, "plza", lib_plza, sizeof lib_plza);
+    assert(lib && dbfz && plza);
     char dir[512]; snprintf(dir, sizeof dir, "%s/t_mod.XXXXXX", getenv("TMPDIR") ? getenv("TMPDIR") : "/tmp"); assert(mkdtemp(dir));
     // another game: its modules name none of the library's gates (a gate a part of the host serves is no reason either)
     present[OBS_SEAD_RATE] = 1; attached[OBS_SEAD_RATE] = builtin;
@@ -117,6 +117,14 @@ int main(void) {
     vka_vertex_hook(0xa70368370bfa7097ull, (uint64_t)(uintptr_t)vb, 48, 0, -1, 0, 0, 6, 960, 720);
     assert(t_frames > 0 && t_vp_calls == 1 && t_vp.on == 1 && t_vp.kx == 1.0f && t_vp.ky == 0.75f);
     { dm_mod_vertex_hook_t dh = vka_vertex_hook; assert(g_host.vertex_hook(one_hook) < 0 && vka_vertex_hook == dh); }   // another library: the one set stays
+    // Pokémon Legends: Z-A's gate (39): its library opens for it alone, at main 2.0.2 and 4:3, and widens the pane the gate hands it
+    assert(!is_open(plza) && !attached[39]);
+    present[39] = 1; t_build = "b1f12fd919eae86ab8a978317677e64b";
+    dm_mod_load();
+    assert(is_open(plza) && attached[39] && attached[39] != builtin);
+    _Alignas(8) uint8_t pane[0x108] = {0}; float one[2] = {1, 1}; memcpy(pane + 0x48, one, sizeof one); memcpy(pane + 0xb0, "L_msg_00", 9);
+    memset(regs, 0, sizeof regs); regs[0] = (uint64_t)(uintptr_t)pane; attached[39](regs, 0); attached[39](regs, 0);
+    float got[2]; memcpy(got, pane + 0x48, sizeof got); assert(got[0] > 1.333f && got[0] < 1.334f && got[1] == 1.0f);
     rmdir(dir);
     puts("t_mod: ok");
     return 0;

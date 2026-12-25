@@ -72,6 +72,9 @@ HOST_BINDING = [
     ('', '', '39adb54619956c8e93d3a37777f32ece', {'what': 'DRAGON BALL FighterZ window, camera and UI picture-shape callback in main 1.33', 'now': 'build', 'goal': 'engine', 'purpose': 'rendering',
      'why': "the callback writes the width r.SetRes's sink just parsed and the view info's aspect fields at fixed offsets, and its two gates sit at fixed addresses of this build; the UI part keys on Slate's vertex shaders, not on the build",
      'blocked': "one build on hand; the sink and CalculateProjectionMatrixGivenView are plain Unreal Engine 4 code a function fingerprint could find in other Unreal Engine 4 games"}),
+    ('', '', 'b1f12fd919eae86ab8a978317677e64b', {'what': 'Pokémon Legends: Z-A conversation box width in main 2.0.2', 'now': 'build', 'goal': 'game', 'purpose': 'rendering',
+     'why': "the callback writes the scale of the nn::ui2d pane the gate hands it, at this build's field offsets; the pane is checked by its name in the layout",
+     'blocked': "one build on hand; the message window's update is the game's own function, which a fingerprint could find in its other updates"}),
     # PEANUTS: Document the two exact builds with reviewed clock hooks.
     ('', '', '4b159f0f7a360669738390ee8657b4f0', {'what': 'ASTRAL CHAIN elapsed-time step on Android', 'now': 'build', 'goal': 'game', 'purpose': 'frame rate',
      'why': 'the elapsed-time hook and its cinematic flag are verified for this build', 'blocked': 'a new build needs its clock and timer hooks checked'}),
