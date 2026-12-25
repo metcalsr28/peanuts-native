@@ -1,4 +1,6 @@
 # kit notes	format 1
+version	1.3.0	2026-12-25	0.2.2.1
+new	With Display Fill on a 4:3 screen, the conversation box is wider, so its text is not stretched. Not tested yet.	metcalsr28
 version	1.2.0	2026-12-24	0.2.2.1
 new	Display Fill: the picture takes the shape of your screen. Not tested on this game.	metcalsr28
 version	1.1.4	2026-12-10	0.2.0	782466ffe833d70c6ae1a0794af7433a71c7514dbf54b29dc0e96c31ee931c81
