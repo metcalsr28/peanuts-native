@@ -1,0 +1,12 @@
+format	1
+# Pokémon Legends: Z-A (0100F43008C44000): the rewriter's patches of this game's own builds. dm/tools/patch_nso.py loads this file and applies the rows of a module's
+# NSO build ID; OBS as described there ("Registered patches"). Gate 0x27 is OBS_PLZA_MSGBOX = 39 (peanuts/obs-gates.tsv, dm/mods/plza)
+#
+# v393216 (2.0.2), main.
+# The resident message window's update (main+0xae11d4) looks two panes of its nn::ui2d layout up by name (main+0x23d414) when a message is to show, L_msg_sys_00 and
+# L_msg_00, and sets each one's visible bit. The gate is on the first instruction after the second lookup's null check, where x0 is L_msg_00's pane: the host makes
+# the conversation box wider by the shape's factor when the picture fills a 4:3 screen (dm/mods/plza/plza_msgbox.c), so its text is not a third too tall
+obs	b1f12fd919eae86ab8a978317677e64b	0xae1298	0x27	39416009	conversation box found (ldrb w9,[x0,#0x58]); x0 the pane L_msg_00
+#
+# How general each patch is and could be (dm/tools/docs_patches.py "Binding", listed in docs/agents/game-patches.md)
+binding	what=conversation box: as wide as a 4:3 picture needs	now=build	goal=game	purpose=rendering	why=the resident message window's update is the game's own function; a function match could find it in its other updates

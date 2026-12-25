@@ -112,6 +112,13 @@ One shared 40-profile dev APK was used for all device runs. Its per-title test e
 
 All eight are defaults or fixed values. The scan did not find where the field camera takes its shape while playing: if the game works it out from its render size (which stays 16:9, as no row changes a size), Fill gives the 16:9 view squeezed into the screen's shape, and the rows change nothing that shows. No row touches the 2D layer, so the HUD and menus are expected to be squeezed with Fill whatever the 3D view does. With Fill the game may also draw wrongly or not start. Fit and Stretch are unchanged. Open: every screen, at any shape.
 
+Seen since, on a Retroid Pocket Nova (1280x960) at the opening's station on 2026-12-25: the 3D view looks right at 4:3, and the 2D layer is stretched (letters 24.5 pixels wide by 33 tall where 16:9 has them about square). Everything else is still open.
+
+**The conversation box, untested.** With Fill at 4:3 the box alone is made 4/3 as wide about its own centre, so its text has the right proportions; its height, place and line breaks stay (`dm/mods/plza/plza_msgbox.c`). [`patches.tsv`](patches.tsv) puts an observation gate where the resident message window's update has found the pane `L_msg_00` (`main+0xae1298`), so a pack must be built again to have it. The rest of the 2D layer is left as the game draws it, on purpose: system, battle, Holo Caster and phone messages, choice lists, menus and the HUD. The box measured 706 of 1280 pixels, centred, so it has room (941 at 4/3).
+
+- The log names the pane once: `plza message box: widened L_msg_00 … scale 1.0000 x 1.0000 -> 1.3333 x 1.0000`. With Fit, another shape or another build one line at the start says why nothing is done: `plza message box: left as the game draws it: …`.
+- Open: whether the pane carries the name tag and the arrow, whether an animation sets its scale again, and whether a choice list beside the wider box overlaps it. Cutscenes may use another window (`message_demo`), which has no gate: no `widened` line there means that.
+
 <!-- PEANUTS end -->
 
 ## Build performance
