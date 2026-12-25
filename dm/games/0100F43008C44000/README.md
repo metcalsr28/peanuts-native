@@ -101,6 +101,19 @@ A cold launch processed all 221 seed records in 7.0 seconds before guest entry. 
 One shared 40-profile dev APK was used for all device runs. Its per-title test environment supplied the corrected first-frame timing value and the captured seed. The release asset merge reproduced the seed byte for byte, and the generated release catalog contained the corrected value and driver recommendation.
 <!-- PEANUTS end -->
 
+<!-- PEANUTS begin: picture shapes -->
+## Picture shapes (Android)
+
+**Untested.** Game settings › Display offers **Fill the screen** on 2.0.2 through 15 `aspect_plan` rows that nobody has seen on a device (the game is not in `peanuts/aspect-tested.tsv`, and the Fill choice says so). They are every place this build's main holds the float 16/9, from a scan of the prepared main on 2026-12-24 with each expected word read on the pack; no community patch stands behind them:
+
+- one data word (`main+0x319fc7c`): the camera defaults three constructors copy (near 0.32, far 6000, a 30° field of view, then 16/9);
+- one perspective set with a fixed 16/9 (`main+0xee0c60`: field of view 0.7071, near 0.01, far 65535);
+- the defaults of one 560-byte block of four-wide values, written in six places.
+
+All eight are defaults or fixed values. The scan did not find where the field camera takes its shape while playing: if the game works it out from its render size (which stays 16:9, as no row changes a size), Fill gives the 16:9 view squeezed into the screen's shape, and the rows change nothing that shows. No row touches the 2D layer, so the HUD and menus are expected to be squeezed with Fill whatever the 3D view does. With Fill the game may also draw wrongly or not start. Fit and Stretch are unchanged. Open: every screen, at any shape.
+
+<!-- PEANUTS end -->
+
 ## Build performance
 
 - **Resolved: a chain-only update rebuilt the offline pipeline archive.** The mechanism: [archive reuse across chains](../../../peanuts-docs/reference/shaders.md#offline-pipeline-archive-rebuilt-after-a-chain-only-update).

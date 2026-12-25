@@ -90,3 +90,26 @@ fpslocker_plan	b1f12fd919eae86ab8a978317677e64b	d0x28	-	00000000
 fpslocker_plan	b1f12fd919eae86ab8a978317677e64b	d0x2c	-	00000000
 fpslocker_plan	b1f12fd919eae86ab8a978317677e64b	d0x30	-	55a0fc01
 # PEANUTS end
+# PEANUTS begin: picture shapes, untested candidates (aspect_plan, dm/host/aspect_plan.h): Game settings > Display > Fill
+# NOT SEEN ON A DEVICE. Every place the 2.0.2 pack's main holds the float 16/9 (a scan of the prepared main on 2026-12-24, each expected word read on the pack, no community patch
+# behind them): the 3D view may follow the screen, the 2D layer may not, or the game may draw wrongly or not start with Fill. Fit is unchanged. Take out the
+# rows that prove wrong, and list the game in peanuts/aspect-tested.tsv once a device has shown the rest right (the note says what was seen).
+# The camera defaults three constructors copy (main+0x7a1518, +0x18ce114, +0x1d1defc): near 0.32, far 6000, a 30 degree field of view, then this 16/9
+aspect_plan	b1f12fd919eae86ab8a978317677e64b	ratio_f32	m0x319fc7c	398ee33f
+# A perspective set with a fixed 16/9 (main+0xee0c60: field of view 0.7071, near 0.01, far 65535)
+aspect_plan	b1f12fd919eae86ab8a978317677e64b	ratio_movz	m0xee0c44	29c79152
+aspect_plan	b1f12fd919eae86ab8a978317677e64b	ratio_movk	m0xee0c48	69fca772
+# The defaults of one 560-byte block of four-wide values (0.7, 16/9, 0.76, 0.577, 0.64, 1.5625, 0.1), written in six places
+aspect_plan	b1f12fd919eae86ab8a978317677e64b	ratio_movz	m0x788624	29c79152
+aspect_plan	b1f12fd919eae86ab8a978317677e64b	ratio_movk	m0x788628	69fca772
+aspect_plan	b1f12fd919eae86ab8a978317677e64b	ratio_movz	m0x152ed18	28c79152
+aspect_plan	b1f12fd919eae86ab8a978317677e64b	ratio_movk	m0x152ed1c	68fca772
+aspect_plan	b1f12fd919eae86ab8a978317677e64b	ratio_movz	m0x179acc8	28c79152
+aspect_plan	b1f12fd919eae86ab8a978317677e64b	ratio_movk	m0x179accc	68fca772
+aspect_plan	b1f12fd919eae86ab8a978317677e64b	ratio_movz	m0x179ad64	28c79152
+aspect_plan	b1f12fd919eae86ab8a978317677e64b	ratio_movk	m0x179ad68	68fca772
+aspect_plan	b1f12fd919eae86ab8a978317677e64b	ratio_movz	m0x1d243ac	28c79152
+aspect_plan	b1f12fd919eae86ab8a978317677e64b	ratio_movk	m0x1d243b0	68fca772
+aspect_plan	b1f12fd919eae86ab8a978317677e64b	ratio_movz	m0x1d244e8	28c79152
+aspect_plan	b1f12fd919eae86ab8a978317677e64b	ratio_movk	m0x1d244ec	68fca772
+# PEANUTS end
